@@ -1,0 +1,30 @@
+flowchart TD
+    Data([📁 DHDL Ltd. Loan Dataset\nTrain_set.csv · Test_set.csv]) --> EDA[Exploratory Data Analysis\nMissing Values · Distributions · Correlations]
+
+    EDA --> Issues[Issues Found\nMissing Job Experience\nClass Imbalance]
+    Issues --> Prep[Preprocessing Pipeline\nImputation · Encoding · Scaling]
+
+    Prep --> Split[Train / Validation Split\nStratified]
+
+    Split --> XGB[XGBoost Classifier\neXtreme Gradient Boosting]
+
+    subgraph WhyXGB [Why XGBoost]
+        R1[Handles Missing Values Natively]
+        R2[Robust to Class Imbalance\nscale_pos_weight]
+        R3[Superior to Decision Trees\n& Random Forest on tabular data]
+    end
+
+    WhyXGB -.-> XGB
+
+    XGB --> Tune[Hyperparameter Tuning\nGridSearchCV\nmax_depth · learning_rate · n_estimators]
+    Tune --> Model[Trained XGBoost Model]
+
+    Model --> Eval[Evaluation\nAccuracy · Precision · Recall\nROC-AUC · Confusion Matrix]
+    Model --> SHAP[Feature Importance\nSHAP Values]
+
+    Eval --> Insight[📊 Key Default Risk Factors\nfor DHDL Business Decisions]
+    SHAP --> Insight
+
+    style XGB fill:#4A90D9,color:#fff
+    style Model fill:#27AE60,color:#fff
+    style Insight fill:#F39C12,color:#fff
